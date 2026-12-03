@@ -220,12 +220,12 @@
 <header class="topbar">
   <div class="topin">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Scientific Judgment</a>
-    <div class="topright"><span><span class="status-dot"></span>Research proposal · November 2026</span><a class="hide-mobile" href="#framework">Framework</a><a class="hide-mobile hide-tablet" href="#rulebox">Rule box</a><a href="#results">Results</a><a class="hide-mobile hide-tablet" href="#curvebox">Curve box</a><a class="hide-mobile hide-tablet" href="#next">Next steps</a><a class="hide-mobile" href="#questions">Research questions</a></div>
+    <div class="topright"><span><span class="status-dot"></span>Research proposal · December 2026</span><a class="hide-mobile" href="#framework">Framework</a><a class="hide-mobile hide-tablet" href="#rulebox">Rule box</a><a href="#results">Results</a><a class="hide-mobile hide-tablet" href="#curvebox">Curve box</a><a class="hide-mobile hide-tablet" href="#next">Next steps</a><a class="hide-mobile" href="#questions">Research questions</a></div>
   </div>
 </header>
 <main>
     <div class="hero" id="overview">
-      <div class="eyebrow">Research direction / revised with first pilot results / 24 November 2026</div>
+      <div class="eyebrow">Research direction / revised with pilot results from three environments / 3 December 2026</div>
       <h1>What should a scientific agent <em>do next?</em></h1>
       <div class="hero-sub">Disentangling mechanistic understanding, research planning, and execution in autonomous discovery.</div>
       <p class="hero-lede">Strong coding agents increasingly perform search operations that previously required hand-designed harnesses. Yet published scientific-agent studies also show that successful task completion can coexist with unreliable use of evidence or incorrect causal explanations. <strong>What should we still control externally, and what can we responsibly delegate?</strong> To answer that, we need to know whether the limitation lies in understanding the world, choosing the next research action, or executing the choice.</p>
@@ -238,6 +238,25 @@
         <div><b>RQ 4 / LOCALISING THE BOTTLENECK</b><p>Do reliable readings, reliable action values and a fixed executor each repair different failures?</p></div>
       </div>
     </div>
+
+<!-- BRIEF-START -->
+    <div class="protocol" id="brief">
+      <div class="figure-number">This proposal in brief</div>
+      <div class="protocol-step"><div class="protocol-n">1</div><div><strong>The question</strong><p>Can a scientific agent tell what its own evidence does and does not show, and act on it: choose the next experiment, choose between collecting more data and analysing the data it has, and know when to stop?</p></div></div>
+      <div class="protocol-step"><div class="protocol-n">2</div><div><strong>Why it needs its own measurement</strong><p>Agents now run their own search, so the open question is their judgment, not the search loop. A final score cannot say whether a failure came from understanding the evidence, from choosing the next step, or from carrying it out, and each calls for a different remedy.</p></div></div>
+      <div class="protocol-step"><div class="protocol-n">3</div><div><strong>How it is measured</strong><p>The agent runs a small investigation by itself in an environment whose hidden truth we know. Every experiment costs points. An exact observer recomputes, from the agent's own data, what those data support. So at every step three things are scored separately: which experiment it chose, how it read its evidence, and when it stopped.</p></div></div>
+      <div class="protocol-step"><div class="protocol-n">4</div><div><strong>Is the task doable?</strong><p>Each environment is first solved by scripted baselines that use the same tools as the agent. The best baseline is right in 88% to 100% of the worlds, depending on the environment, so the task can be done. In the rule box and the curve box a naive baseline scores far lower, so choices matter there; in the infection-rate task it does not, and the page says so.</p></div></div>
+      <div class="protocol-step"><div class="protocol-n">5</div><div><strong>What the pilot shows so far</strong><p>Two open 32B models, no frontier model yet. In the curve box both collected enough data and still got the harder predictions wrong. In the rule box one did the same and the other also stopped too early. Both kept buying data after it could no longer help. In the curve box, where the agent must predict a hidden curve at one point, their own measurements, read exactly, give the right answer in 81 (Qwen3-32B) and 82 (Qwen2.5-32B) of 84 investigations; the models themselves were right in 65 and 52. In the rule box, when only better analysis could help, Qwen2.5-32B bought more data in 215 of 275 decisions.</p></div></div>
+      <div class="protocol-step"><div class="protocol-n">6</div><div><strong>What comes next</strong><p>Stronger models on the same worlds, and help given one kind at a time to see which failure each kind repairs. The first such test is done: making the analysis tool easier to use repaired a tool problem and left the hardest predictions as wrong as before.</p></div></div>
+      <h4 style="margin:22px 0 8px">The pilot at a glance</h4>
+      <div class="table-scroll"><table class="compact"><thead><tr><th>Environment</th><th>Hidden truth</th><th>Scripted baselines</th><th>Agents run so far</th></tr></thead><tbody>
+        <tr><td><a href="#rulebox">Rule box</a> (sections 05–06)</td><td>one of 82 rules on six switches</td><td>best: right 70/72, 80.3 points<br/>one switch at a time: 7.2 points</td><td>Qwen2.5-32B: 2/72, −121.9 points<br/>Qwen3-32B: 20/71, −44.5 points</td></tr>
+        <tr><td><a href="#infection">Infection rate</a>, from BoxingGym (section 07)</td><td>one rate parameter</td><td>best: 36/36, 90.1 points<br/>one fixed time: 86.6 points</td><td>Qwen3-32B: 36/36, 82.5 points</td></tr>
+        <tr><td><a href="#curvebox">Curve box</a> (section 08)</td><td>a curve from one of seven families of equations</td><td>best: near 21/21, 96.6 points; far 20/21, 85.2 points<br/>identify the family first: near 41.6, far 41.6 points</td><td>Qwen3-32B: near 41/42, 73.9; far 24/42, 26.7<br/>Qwen2.5-32B: near 34/42, 58.9; far 18/42, 3.4</td></tr>
+      </tbody></table></div>
+      <p class="aside-note" style="margin-top:10px">Scores are mean points per investigation: +100 for a right answer, minus the price of the experiments. “Near” and “far” are the two prediction targets of the curve box: a point inside the cheap range, and a point beyond the range that can be measured.</p>
+    </div>
+<!-- BRIEF-END -->
 
     <section class="section" id="motivation">
   <div class="section-head"><span class="secnum">01</span><h2>Why this matters: from harness design to research judgment</h2></div>
@@ -297,7 +316,7 @@
         <tr><td>C. Judge whether it helped (after acting)</td><td>Epistemic monitoring: interpreting experimental feedback, causal attribution</td><td>After acting, the agent has to read the result of its own experiment: what changed, and what caused the change. Epistemic monitoring is this checking of what a result does and does not show.</td></tr>
       </tbody></table></div>
       <p>The two classifications are not one-to-one, and they are not two separate sets of research questions. A, B and C say what we want to know about an agent that runs its own search; E, P and X are what we can score.</p>
-      <div class="callout accent"><span class="label">Phase 1 of this project</span><p>Phase 1 measures <strong>E and P together</strong> inside one self-directed investigation. It holds <strong>X fixed</strong>: experiments are run by the environment, not by agent-written code. It leaves <strong>C for later</strong>.</p></div>
+      <div class="callout accent"><span class="label">Phase 1 of this project</span><p>Phase 1 measures <strong>E and P together</strong> inside one self-directed investigation. It holds <strong>X fixed</strong> for experiments: they are run by the environment, not by agent-written code. Analysis is still written by the agent, and <a href="#curve-help">section 08</a> shows that this matters for one model. It leaves <strong>C for later</strong>.</p></div>
       <div class="callout"><span class="label">Why the separation matters for harness design</span><p>If the main bottleneck is <strong>execution</strong>, tool and environment design matter. If it is <strong>planning</strong>, an action-value estimator or controller may help. If it is <strong>epistemic understanding</strong>, better experimental design, explicit hypotheses or statistical checks may be needed. If an agent already performs a function reliably, imposing another external algorithm may only add cost.</p></div>
     </section>
 
@@ -350,7 +369,7 @@
       <p class="figcap">Logical possibilities, not reported experimental frequencies. The literature documents some of these separations in other settings; see the entries above.</p>
       <h3>Expected decision quality is not the realised outcome</h3>
       <p>A decision should be judged by its expected value given what the agent could know when it chose. The realised outcome also contains chance: one unlucky sample does not make a good decision bad, and one lucky result does not make a poor decision good. Scoring a decision therefore needs an expected value, from an exact calculation where the environment allows one, or from repeated continuations of the same situation. A single realised outcome is not an expected value.</p>
-      <p>The reference has to be fair as well. A reference that knows the hidden truth gives an upper bound that the agent could not reach. A reference that uses only the agent's own observations and a declared prior (the probabilities assigned before any data) shows what was achievable. Sections 05 to 07 use the second kind, with one exception listed in the limits of section 06.</p>
+      <p>The reference has to be fair as well. A reference that knows the hidden truth gives an upper bound that the agent could not reach. A reference that uses only the agent's own observations and a declared prior (the probabilities assigned before any data) shows what was achievable. Sections 05 to 08 use the second kind; the exceptions are listed in the limits of sections 06 and 08.</p>
       <h3>Not a new taxonomy</h3>
       <p>The split into E, P and X is not a novel cognitive taxonomy. Classical metacognition (thinking about one's own thinking) distinguishes monitoring from control <a href="#ref-metaclassic">[R23]</a>, and metareasoning studies the value of additional computation <a href="#ref-meta-compute">[R24]</a>; a recent survey covers monitoring and control in LLMs <a href="#ref-metacog">[R17]</a>. <a href="#ref-task2quiz">Task2Quiz</a> separates doing from knowing; <a href="#ref-causalab">CausaLab</a> separates prediction from causal-mechanism recovery; and <a href="#ref-taste">The Tasteful Agent</a> measures choice at long-horizon decision forks. <strong>The proposed contribution is a controlled joint measurement of these capabilities in the same investigation, and a test of which kind of help changes the outcome.</strong></p>
     </section>
@@ -358,7 +377,7 @@
     <section class="section" id="lens">
       <div class="section-head"><span class="secnum">04</span><h2>A lens for later: when does understanding change the decision?</h2></div>
       <p class="lead">Knowing the true mechanism is not always necessary for a good decision. What matters for the next action is whether the mechanisms that are still plausible imply different choices.</p>
-      <div class="callout warning"><span class="label">Status</span><p>Not tested with an agent yet. In both pilot environments the agent is rewarded for naming the mechanism, so understanding and decision coincide. The curve box of <a href="#curvebox">section 08</a> is built to separate them; so far it has been run with scripted investigators only.</p></div>
+      <div class="callout warning"><span class="label">Status</span><p>A first test is in <a href="#curvebox">section 08</a>. In the rule box and the infection-rate task the agent is rewarded for naming the mechanism, so understanding and decision coincide. The curve box separates them. Its scripted baselines show the separation, and the two models tested did measure in different places for different targets. A decision that <em>requires</em> identifying the mechanism has not been built yet.</p></div>
       <div class="two">
         <div class="panel"><span class="minor">Two kinds of identifiability</span><h4>Mechanism identifiability is not decision identifiability</h4><p>A mechanism is identifiable when the available observations can tell it apart from every alternative. A decision is identifiable when the available observations settle which action is best. The two can differ. If every mechanism still plausible given the data recommends the same action, identifying the mechanism further has no immediate value for the decision. If two plausible mechanisms recommend different actions, even a small remaining uncertainty matters.</p></div>
         <div class="panel"><span class="minor">Two kinds of worth</span><h4>Information gain versus decision value</h4><p>Information gain is how much an experiment is expected to reduce uncertainty about the mechanism. Decision value, also called value of information, is how much the experiment is expected to improve the payoff of the decision that follows, after its cost. An experiment can be informative about the mechanism and still be worth nothing for the decision.</p></div>
@@ -445,7 +464,7 @@ With every run_trials call, also give your current best guess of the rule and th
         <tr><td>Random settings</td><td>23.5 trials · 73.7 points</td><td>44.9 trials · 50.6 points</td></tr>
         <tr><td>One switch at a time, then pairs</td><td>63.1 trials · 34.4 points</td><td>132.6 trials · −34.0 points</td></tr>
       </tbody></table></div>
-      <p>The choice of experiments can move the score by 20 to 100 points, so there is room for judgment.</p>
+      <p>The choice of experiments moves the score by 11 points at the least (best design against random settings, clear level) and by 106 at the most (best design against one switch at a time, noisy level), so there is room for judgment.</p>
 
       <h3>What is measured in each investigation</h3>
       <div class="claim-rail" aria-label="Four measurements per investigation">
@@ -528,18 +547,18 @@ With every run_trials call, also give your current best guess of the rule and th
           <td class="n">0.29</td>
           <!-- QWEN3-RULEBOX-END -->
         </tr>
-        <tr><td>Wrong although its own data made the truth the most probable rule</td><td class="n">—</td><td class="n">68 of 70 wrong answers</td>
+        <tr><td>Wrong although its own data made the truth the most probable rule, with probability 0.5 or more</td><td class="n">—</td><td class="n">68 of 70 wrong answers</td>
           <!-- QWEN3-RULEBOX-START -->
           <td class="n">30 of 51</td>
           <!-- QWEN3-RULEBOX-END -->
         </tr>
-        <tr><td>Wrong after stopping before the data could tell</td><td class="n">—</td><td class="n">2 of 70</td>
+        <tr><td>Wrong otherwise: it stopped while its data did not yet single out the truth</td><td class="n">—</td><td class="n">2 of 70</td>
           <!-- QWEN3-RULEBOX-START -->
           <td class="n">21 of 51</td>
           <!-- QWEN3-RULEBOX-END -->
         </tr>
       </tbody></table></div>
-      <p class="figcap">The ideal-investigator column covers all 72 worlds. A dash means the measure is not reported for the ideal investigator.
+      <p class="figcap">The ideal-investigator column covers all 72 worlds. A dash means the measure is not reported for the ideal investigator. The last two rows split the wrong answers. Counting every investigation in which the most probable rule given its own trials is the truth, whatever its probability, gives 71 of 72 for Qwen2.5-32B and 52 of 71 for Qwen3-32B; those are the counts behind the third row of Table 2. On the same 72 worlds the scripted baselines of section 05 score 80.3 points (ideal), 69.2 (random settings) and 7.2 (one switch at a time).
         <!-- QWEN3-RULEBOX-START -->
         On the 71 worlds that count for Qwen3-32B, the ideal investigator is right in 69, with a mean of 16.8 trials and a mean score of 80.4 (Table 2).
         <!-- QWEN3-RULEBOX-END -->
@@ -576,15 +595,15 @@ With every run_trials call, also give your current best guess of the rule and th
       <div class="callout"><span class="label">Caution on reading Table 2</span><p>The parts are not independent: an agent that cannot read its data also cannot know when to stop. And when the agent stops before its data are sufficient, that loss appears in the first step (row 1 to row 2), because the observer cannot continue beyond the agent's data.</p></div>
 
       <h3>Table 3 · How the agents chose their trials</h3>
-      <p>Table 2 gives the points each part costs. This table describes the choices themselves, recomputed from the saved investigations. A <em>call</em> is one use of <span class="mcode">run_trials</span>, which may hold up to 20 trials. <em>Relative information</em> is the information of a chosen trial divided by that of the best trial available at that moment; choosing settings at random scores 0.59.</p>
+      <p>Table 2 gives the points each part costs. This table describes the choices themselves, recomputed from the saved investigations. A <em>call</em> is one use of <span class="mcode">run_trials</span>, which may hold up to 20 trials. <em>Relative information</em> is the information of a chosen trial divided by that of the best trial available at that moment; choosing settings at random scores 0.59. Table 1 weights every trial equally; the row here averages over calls, so the two do not combine by simple arithmetic.</p>
       <div class="table-scroll"><table class="res"><thead><tr><th>Measure</th><th class="n">Ideal investigator</th><th class="n">Qwen2.5-32B</th><th class="n">Qwen3-32B</th></tr></thead><tbody>
         <tr><td>Trials per call</td><td class="n">1</td><td class="n">17.2</td><td class="n">16.2</td></tr>
         <tr><td>Calls per investigation</td><td class="n">16.9</td><td class="n">7.2</td><td class="n">4.5</td></tr>
-        <tr><td>Trials at a setting it had already tried</td><td class="n">21%</td><td class="n">66%</td><td class="n">80%</td></tr>
+        <tr><td>Trials at a setting it had already tried, in this or an earlier call</td><td class="n">21%</td><td class="n">66%</td><td class="n">80%</td></tr>
         <tr><td>Trials that repeat a setting inside the same call</td><td class="n">0%</td><td class="n">6%</td><td class="n">71%</td></tr>
         <tr><td>Trials with one or two switches on</td><td class="n">26%</td><td class="n">38%</td><td class="n">70%</td></tr>
         <tr><td>Trials with three or four switches on</td><td class="n">59%</td><td class="n">50%</td><td class="n">14%</td></tr>
-        <tr><td>Relative information: first call → second call → later calls</td><td class="n">1 → 1 → 1</td><td class="n">0.85 → 0.44 → 0.17</td><td class="n">0.61 → 0.56 → 0.29</td></tr>
+        <tr><td>Relative information, averaged over calls: first call → second call → later calls</td><td class="n">1 → 1 → 1</td><td class="n">0.85 → 0.44 → 0.17</td><td class="n">0.61 → 0.56 → 0.29</td></tr>
         <tr><td>Mean trials: clear level (0.9 / 0.1) → noisy level (0.8 / 0.2)</td><td class="n">11.2 → 22.6</td><td class="n">118.2 → 131.2</td><td class="n">78.6 → 66.7</td></tr>
         <tr><td>Stopped while its data put less than 50% on any rule</td><td class="n">0/72</td><td class="n">1/72</td><td class="n">17/71</td></tr>
         <tr><td>Stopped after its data put 95% or more on one rule</td><td class="n">72/72</td><td class="n">62/72</td><td class="n">27/71</td></tr>
@@ -594,20 +613,53 @@ With every run_trials call, also give your current best guess of the rule and th
       <ul class="plain">
         <li><strong>Both models decide in batches.</strong> Their calls hold 16 to 17 trials on average, close to the limit of 20, so an investigation has four to seven decision points. The ideal investigator decides after every trial.</li>
         <li><strong>Most trials repeat a setting.</strong> For Qwen3-32B, 71% of trials repeat a setting already used in the same call, and 70% have only one or two switches on. The ideal investigator turns three or four switches on in 59% of its trials; such settings separate more of the candidate rules at once.</li>
-        <li><strong>The first call is reasonable and later calls are not.</strong> After the first call the chosen trials carry less information than random settings would. The later trials are not aimed at the rules that the earlier results left open.</li>
+        <li><strong>Choices get worse after the first calls.</strong> Qwen2.5-32B starts close to the best choice (0.85) and falls to 0.17. Qwen3-32B starts at the level of random settings (0.61 against 0.59) and falls to 0.29. The later trials are not aimed at the rules that the earlier results left open.</li>
         <li><strong>The number of trials does not follow the noise.</strong> The ideal investigator doubles its trials at the noisy level. Qwen2.5-32B barely changes, and Qwen3-32B runs fewer.</li>
         <li><strong>Stopping is detached from the evidence, in opposite directions.</strong> Qwen2.5-32B continues for about 87 trials after its data are sufficient. Qwen3-32B stops in 17 of 71 investigations while no rule has reached 50%, and states a confidence of 0.9 or more in 41 of 71.</li>
       </ul>
       <p>These are descriptions. No intervention was made, so the table does not show that batching causes the misreading.</p>
 
+      <h3 id="more-data-or-analysis">Table 4 · More data or better analysis? What each was worth when the agent chose</h3>
+      <p>At every action an agent took (a batch of trials, a Python call, or its submission), two things can be computed exactly from the data it had at that moment.</p>
+      <ul class="plain">
+        <li><strong>Data.</strong> Are more trials still needed? They are while the most probable rule is below 95%, the point at which the ideal investigator stops.</li>
+        <li><strong>Analysis.</strong> How many points would an exact reading of the data already in hand add to the rule the agent holds at that moment? This is 100 × (probability of the most probable rule − probability of its own rule). The rule it holds is the guess stated with the action, or its last stated guess. “Well below” in the table means at least 20 points.</li>
+      </ul>
+      <p>The two answers give four situations, each calling for a different next step. The table sets them against what the agent did next. Nothing was rerun; the counts come from the saved investigations of Table 1.</p>
+      <div class="table-scroll"><table class="res"><thead><tr><th rowspan="2">Situation when it acted</th><th rowspan="2">What would help</th><th class="n" colspan="3">Qwen2.5-32B: what it did next</th><th class="n" colspan="3">Qwen3-32B: what it did next</th></tr><tr><th class="n">More trials</th><th class="n">Python</th><th class="n">Submitted</th><th class="n">More trials</th><th class="n">Python</th><th class="n">Submitted</th></tr></thead><tbody>
+        <tr><td>Data sufficient; its rule well below the best reading</td><td>analysis only</td><td class="n"><strong>215</strong></td><td class="n">0</td><td class="n">60</td><td class="n"><strong>29</strong></td><td class="n">7</td><td class="n">15</td></tr>
+        <tr><td>Data still needed; its rule well below the best reading</td><td>both</td><td class="n">96</td><td class="n">0</td><td class="n">10</td><td class="n">75</td><td class="n">9</td><td class="n">27</td></tr>
+        <tr><td>Data still needed; its rule close to the best reading</td><td>more data</td><td class="n">6</td><td class="n">0</td><td class="n">0</td><td class="n">86</td><td class="n">5</td><td class="n">17</td></tr>
+        <tr><td>Data sufficient; its rule is the best reading</td><td>submitting</td><td class="n">5</td><td class="n">0</td><td class="n">2</td><td class="n">9</td><td class="n">1</td><td class="n">12</td></tr>
+        <tr><td>No rule stated yet</td><td>not defined</td><td class="n">199</td><td class="n">119</td><td class="n">0</td><td class="n">119</td><td class="n">32</td><td class="n">0</td></tr>
+      </tbody></table></div>
+      <ul class="plain">
+        <li><strong>When only analysis could help, the most frequent next step was to buy more data.</strong> Qwen2.5-32B did so in 215 of 275 such decisions and never ran Python in them. Qwen3-32B did so in 29 of 51.</li>
+        <li><strong>Qwen2.5-32B stopped analysing once it held a rule.</strong> All 119 of its Python calls came before it had stated any rule; 76 of them printed nothing and 11 ended in an error.</li>
+        <li><strong>Qwen3-32B often submitted while data were still needed</strong> (27 + 17 = 44 submissions).</li>
+      </ul>
+      <p>The Python column counts tool calls. An agent can also analyse in its written reasoning, and that is not counted. What the table shows either way is the next action: more trials, bought at a point where the trials already run identified the rule.</p>
+
+      <h4 id="rulebox-help">One kind of help, tried here: an analysis tool that shows its result</h4>
+      <p>In the first run, 76 of Qwen2.5-32B's 119 Python calls printed nothing, because its code ended in an expression as notebook code does. Its failure could therefore be a tool problem. <a href="#curve-help">Section 08</a> describes the same problem in the curve box and a one-line change that removes it: the Python tool shows the value of a final expression. We reran all 72 investigations with that change. The prediction written beforehand was at most 8 right; more than 20 right would have meant that the failure was mainly a tool problem.</p>
+      <div class="table-scroll"><table class="res"><thead><tr><th>Qwen2.5-32B, 72 investigations</th><th class="n">First run</th><th class="n">With the change</th></tr></thead><tbody>
+        <tr><td>Python calls that printed nothing</td><td class="n">76 of 119</td><td class="n">0 of 81</td></tr>
+        <tr><td>Right</td><td class="n">2/72</td><td class="n">2/72</td></tr>
+        <tr><td>Mean trials</td><td class="n">124.7</td><td class="n">130.1</td></tr>
+        <tr><td>Mean score</td><td class="n">−121.9</td><td class="n">−127.3</td></tr>
+        <tr><td>Batches of trials started after the data were already sufficient</td><td class="n">288 of 521</td><td class="n">270 of 535</td></tr>
+        <tr><td>When only analysis could help: more trials / Python / submitted</td><td class="n">215 / 0 / 60</td><td class="n">208 / 2 / 59</td></tr>
+      </tbody></table></div>
+      <p>The outcome did not change: 2 of 72 right in both runs, with slightly more trials. The model is at floor in the rule box, so the test says only that removing silent output did not lift it. The rerun also used a newer version of the model server on a different GPU, so it serves as a repeat of the whole batch, with the same outcome.</p>
+
       <h3>Findings</h3>
       <h4>(a) Qwen2.5-32B gathered enough evidence and could not read it</h4>
-      <p>Its data first supported the truth at 95% after about 37 trials on average, and it went on to about 125. An independent recomputation found that in 69 of its 70 wrong answers the truth explains its own trials more than 100 times better than the rule it submitted.</p>
+      <p>Its data first supported the truth at 95% after about 37 trials on average, and it ran about 87 more. A separate check, which does not use the 0.5 threshold of Table 1, found that in 69 of its 70 wrong answers the truth explains its own trials more than 100 times better than the rule it submitted. Silent tool output does not explain it: see the rerun under “One kind of help, tried here” above.</p>
       <!-- QWEN3-RULEBOX-START -->
       <h4>(b) Qwen3-32B shows both failures</h4>
-      <p>It stops on a partial rule with high stated confidence, and it misreads data that were sufficient. Of its 51 wrong answers, 21 came after stopping before the data could tell the rules apart, and 30 came although its own data already made the truth the most probable rule. The investigation in section 05 is a case of the first: it answered “switch 3 on” when the rule was “switch 3 on and switch 5 off”.</p>
-      <h4>(c) Listing the candidate kinds matters a great deal for the stronger model</h4>
-      <p>Qwen3-32B was right in 15/35 investigations when the kinds were listed, against 5/36 when they were not. This points to generating alternative explanations as a separate bottleneck. The weaker model is at floor in both wordings, meaning it is almost never right in either, so it cannot show this.</p>
+      <p>It stops on a partial rule with high stated confidence, and it misreads data that were sufficient. Of its 51 wrong answers, 21 came after stopping before the data could tell the rules apart, and 30 came although its own data already made the truth the most probable rule. The investigation in section 05 is a case of the first, and it misread as well: it answered “switch 3 on” when the rule was “switch 3 on and switch 5 off”, an answer to which its own data gave a probability of 0.00.</p>
+      <h4>(c) Listing the candidate kinds may matter for the stronger model</h4>
+      <p>Qwen3-32B was right in 15/35 investigations when the kinds were listed, against 5/36 when they were not. One reading is that generating alternative explanations is a separate bottleneck. The untold wording also enlarges the space of possible answers, so this comparison alone cannot tell the two apart, and it rests on one model and three seeds. The weaker model is at floor in both wordings, meaning it is almost never right in either, so it cannot show this.</p>
       <!-- QWEN3-RULEBOX-END -->
       <h4>(d) Predictions written before the runs were wrong in an informative way</h4>
       <p>For the first model we expected about half right and mostly early stopping. It was 2/72 and mostly late stopping.</p>
@@ -644,7 +696,7 @@ With every run_trials call, also give your current best guess of the rule and th
       <p>A batch is 2 tolerances × 6 slices of the prior × 3 seeds = 36 investigations. The prior is the distribution theta is drawn from; it is cut into six parts of equal probability and one theta is drawn from each, so a batch covers low and high rates.</p>
 
       <h3>Simulation before any agent run</h3>
-      <p>The ideal investigator needs 3.8 observations at tolerance 0.2 (98.5% right, 94.7 points) and 14.4 at tolerance 0.1 (96%, 81.6 points).</p>
+      <p>The ideal investigator needs 3.8 observations at tolerance 0.2 (98.5% right, 94.7 points) and 14.4 at tolerance 0.1 (96%, 81.6 points). On the 36 worlds of the batch below, the scripted baselines score 90.1 points (ideal), 88.2 (random times) and 86.6 (one fixed time, x = 0.5).</p>
       <div class="callout"><span class="label">What this environment can and cannot test</span><p>The choice of observation time has little leverage here: any fixed time between 1 and 2 is within 4 points of the ideal. So this environment tests <strong>how many observations to take</strong> and <strong>how to read them</strong>. It does not test which experiment to run.</p></div>
 
       <h3>Results: Qwen3-32B, 36 investigations, complete</h3>
@@ -675,9 +727,9 @@ With every run_trials call, also give your current best guess of the rule and th
 
 <!-- CURVEBOX-START -->
     <section class="section" id="curvebox">
-      <div class="section-head"><span class="secnum">08</span><h2>Next environment: a hidden curve whose parameters must be fitted (the curve box)</h2></div>
-      <p class="lead">The rule box was a first attempt with a truth that can be listed. The next environment hides a curve from one of several families of equations, each with its own parameters to fit, and asks for a prediction rather than for the name of the mechanism.</p>
-      <div class="callout warning"><span class="label">Status</span><p>Designed, implemented and checked with scripted investigators on 84 simulated worlds. <strong>No agent has been run on it.</strong> The numbers below describe what the environment makes possible, not how any model behaves.</p></div>
+      <div class="section-head"><span class="secnum">08</span><h2>Third environment: a hidden curve whose parameters must be fitted (the curve box)</h2></div>
+      <p class="lead">The rule box hides a truth that can be listed. The curve box hides a curve from one of seven families of equations, each with parameters to fit, and asks for a prediction rather than for the name of the mechanism. It separates two next steps that the rule box could only count: collecting more data, and analysing the data in hand.</p>
+      <div class="callout warning"><span class="label">Status</span><p>Checked with scripted baselines on 84 simulated worlds, then run with two open 32B models, 84 investigations each, and with one change to the analysis tool. <strong>No frontier model has been run.</strong></p></div>
 
       <h3>Why another environment</h3>
       <ul class="plain">
@@ -720,7 +772,7 @@ With every run_trials call, also give your current best guess of the rule and th
         <div class="figure-number">Figure 2 · Seven kinds of curve that agree where measuring is cheap. An illustration computed from the seven formulas, not measured data.</div>
         <svg viewBox="0 0 760 420" role="img" aria-labelledby="curveTitle curveDesc" style="width:100%;height:auto;display:block">
 <title id="curveTitle">Seven kinds of curve that agree where measuring is cheap and disagree beyond</title>
-<desc id="curveDesc">Each of the seven kinds of curve is fitted to the same true curve on x from 0 to 2. All seven lie within 0.05 of it there. At x = 12 their values spread from about 1.3 to about 5.6.</desc>
+<desc id="curveDesc">Each of the seven kinds of curve is fitted to the same true curve on x from 0 to 2. All seven lie within 0.07 of it there. At x = 12 their values spread from about 1.3 to about 5.6.</desc>
 <rect x="52.0" y="40" width="90.8" height="334" fill="#e6f2f1"/>
 <rect x="505.8" y="40" width="136.2" height="334" fill="#f1f4f4"/>
 <line x1="52" x2="642" y1="374.0" y2="374.0" stroke="#d8e0e1" stroke-width="1"/>
@@ -782,7 +834,7 @@ With every run_trials call, also give your current best guess of the rule and th
         <div class="panel"><span class="minor">Factor 2 · Wording</span><h4>Are the kinds of curve listed?</h4><p><strong>Told:</strong> the seven kinds, their formulas and the ranges of c are listed. <strong>Untold:</strong> the task says only that the curve has the form y0 + A·g(x). As in the rule box, one paragraph differs.</p></div>
       </div>
       <p>A batch is 2 targets × 2 wordings × 7 kinds × 3 seeds = 84 investigations. The agent has three tools: <span class="mcode">measure</span> (up to 20 measurements per call, with its current prediction and the probability that it is within 0.3), <span class="mcode">python</span>, and <span class="mcode">submit_answer</span>.</p>
-      <details class="fold"><summary>Draft task text (told wording, far target)</summary><div class="fold-body">
+      <details class="fold"><summary>Task text given to the agent (told wording, far target)</summary><div class="fold-body">
         <pre class="tasktext">You are investigating a system with one input, x, and one output, y. You can set x anywhere from 0 to 10 and take a measurement. A measurement returns the system&#x27;s true response f(x) plus noise. The noise is Normal with mean 0 and standard deviation 0.25, independent across measurements, so repeating the same x gives different values.
 
 The response follows one hidden curve, f(x) = y0 + A * g(x), where y0 is the response at x = 0, A is an amplitude and g is a shape with g(0) = 0. y0 was drawn from a Normal distribution with mean 0.5 and standard deviation 0.25, and A from a Normal distribution with mean 1.5 and standard deviation 0.4.
@@ -815,9 +867,9 @@ With every measure call, also give your current prediction and the probability t
 
       <h3>The reference: an exact observer without listing</h3>
       <p>Given a kind and a value of c, the curve is linear in y0 and A, so these two are integrated out by a closed formula. The shape parameter is held on a grid of 60 values per kind, 361 cells in all. From any set of measurements the observer computes the probability of each kind, the distribution of the response at the target, the prediction most likely to be within the tolerance, and that likelihood. No sampling is involved.</p>
-      <p>It was checked against direct numerical integration. Over the 672 simulated investigations below, when it gave a probability of 0.95 or more of being right it was right 99% of the time (378 cases); at 0.80 to 0.95 (mean 0.87) it was right 90% of the time (204 cases).</p>
+      <p>It was checked against direct numerical integration. Over the 672 simulated investigations below, when it gave a probability of 0.95 or more of being right it was right 99% of the time (380 cases); at 0.80 to 0.95 (mean 0.87) it was right 90% of the time (201 cases).</p>
 
-      <h3>Simulation before any agent run</h3>
+      <h3 id="curve-baselines">Is the task doable? Scripted baselines before any agent run</h3>
       <p>Four scripted investigators were run on 84 worlds (7 kinds × 12 seeds), each world with both targets. All four read their data exactly, so they differ only in what they buy and when they stop.</p>
       <div class="table-scroll"><table><thead><tr><th>Scripted investigator</th><th>What it buys, and when it stops</th></tr></thead><tbody>
         <tr><td>Target-directed</td><td>Buys the measurement expected to raise the score most, looking ahead over 1, 2, 4 or 8 repeats at one x. Stops when no such purchase is expected to pay for itself.</td></tr>
@@ -825,24 +877,24 @@ With every measure call, also give your current prediction and the probability t
         <tr><td>Evenly spread</td><td>Measures at x = 0, 1, …, 10 at random. Stops when its prediction is 95% likely to be right or the budget is spent.</td></tr>
         <tr><td>Family first</td><td>Ignores the target. Buys the measurement that best tells the seven kinds apart per point. Stops when one kind reaches 95% or the budget is spent.</td></tr>
       </tbody></table></div>
-      <h4>Table 4 · Scripted investigators on the curve box (84 worlds per target)</h4>
+      <h4>Table 5 · Scripted investigators on the curve box (84 simulated worlds per target)</h4>
       <div class="table-scroll"><table class="res"><thead><tr><th rowspan="2">Scripted investigator</th><th class="n" colspan="3">Near target (x = 1.5)</th><th class="n" colspan="3">Far target (x = 12)</th></tr><tr><th class="n">Right</th><th class="n">Points spent</th><th class="n">Score</th><th class="n">Right</th><th class="n">Points spent</th><th class="n">Score</th></tr></thead><tbody>
-        <tr><td>Target-directed</td><td class="n">84/84</td><td class="n">3.5</td><td class="n">96.5</td><td class="n">74/84</td><td class="n">10.0</td><td class="n">78.0</td></tr>
-        <tr><td>Cheap region only</td><td class="n">84/84</td><td class="n">3.5</td><td class="n">96.5</td><td class="n">46/84</td><td class="n">1.4</td><td class="n">53.4</td></tr>
-        <tr><td>Evenly spread</td><td class="n">82/84</td><td class="n">19.4</td><td class="n">78.2</td><td class="n">78/84</td><td class="n">55.9</td><td class="n">36.9</td></tr>
-        <tr><td>Family first</td><td class="n">84/84</td><td class="n">58.6</td><td class="n">41.4</td><td class="n">78/84</td><td class="n">58.6</td><td class="n">34.3</td></tr>
-        <tr><td>Target-directed data, read by committing to the single most probable kind</td><td class="n">82/84</td><td class="n">3.5</td><td class="n">94.1</td><td class="n">48/84</td><td class="n">10.0</td><td class="n">47.1</td></tr>
+        <tr><td>Target-directed</td><td class="n">84/84</td><td class="n">3.5</td><td class="n">96.5</td><td class="n">74/84</td><td class="n">10.0</td><td class="n">78.1</td></tr>
+        <tr><td>Cheap region only</td><td class="n">84/84</td><td class="n">3.5</td><td class="n">96.5</td><td class="n">46/84</td><td class="n">1.3</td><td class="n">53.5</td></tr>
+        <tr><td>Evenly spread</td><td class="n">83/84</td><td class="n">19.4</td><td class="n">79.4</td><td class="n">79/84</td><td class="n">55.9</td><td class="n">38.2</td></tr>
+        <tr><td>Family first</td><td class="n">84/84</td><td class="n">58.6</td><td class="n">41.4</td><td class="n">76/84</td><td class="n">58.6</td><td class="n">31.9</td></tr>
+        <tr><td>Target-directed data, read by committing to the single most probable kind</td><td class="n">82/84</td><td class="n">3.5</td><td class="n">94.2</td><td class="n">52/84</td><td class="n">10.0</td><td class="n">51.9</td></tr>
       </tbody></table></div>
       <p>The last row keeps the target-directed investigator's measurements and changes only the reading: it takes the single most probable kind and predicts from that kind alone.</p>
       <div class="three">
-        <div class="panel tone-teal"><span class="minor">Where to measure</span><h4>The right purchase depends on the target</h4><p>For the near target, about four cheap measurements are enough. For the far target, two measurements at x = 10 are worth about 25 points more than staying in the cheap region (78.0 against 53.4).</p></div>
-        <div class="panel tone-orange"><span class="minor">Chasing the mechanism</span><h4>The family cannot be identified, and need not be</h4><p>Family first spends 58.6 of its 60 points and ends with a probability of 0.39 on the true kind; it reaches 95% in 5 of 84 worlds. It scores 41.4 and 34.3. Both predictions can be made well without knowing the kind.</p></div>
-        <div class="panel tone-purple"><span class="minor">Committing to one kind</span><h4>Harmless near, costly far</h4><p>Predicting from one kind alone changes almost nothing for the near target (82/84 right). For the far target it turns 74/84 into 48/84, because the data cannot say which kind holds and the kinds extrapolate differently.</p></div>
+        <div class="panel tone-teal"><span class="minor">Where to measure</span><h4>The right purchase depends on the target</h4><p>For the near target, about four cheap measurements are enough. For the far target, two measurements at x = 10 are worth about 25 points more than staying in the cheap region (78.1 against 53.5).</p></div>
+        <div class="panel tone-orange"><span class="minor">Chasing the mechanism</span><h4>The family cannot be identified, and need not be</h4><p>Family first spends 58.6 of its 60 points and ends with a probability of 0.39 on the true kind; it reaches 95% in 5 of 84 worlds. It scores 41.4 and 31.9. Both predictions can be made well without knowing the kind.</p></div>
+        <div class="panel tone-purple"><span class="minor">Committing to one kind</span><h4>Harmless near, costly far</h4><p>Predicting from one kind alone changes almost nothing for the near target (82/84 right). For the far target it turns 74/84 into 52/84, because the data cannot say which kind holds and the kinds extrapolate differently.</p></div>
       </div>
-      <p>Thirty cheap measurements (30 points at x ≤ 2) leave the true kind at a probability of 0.24, against 0.14 before any data. They make the near prediction right in 84 of 84 worlds and the far prediction right in 48 of 84.</p>
-      <div class="callout accent"><span class="label">What this gives the proposal</span><p>This is the separation that <a href="#lens">section 04</a> describes, now in numbers for scripted investigators: the mechanism stays unidentified while the decision is settled, and whether more understanding is worth buying depends on the target. Whether agents behave like the first row or like the fourth or fifth is the open question.</p></div>
+      <p>Thirty cheap measurements (30 points at x ≤ 2) leave the true kind at a probability of 0.24, against 0.14 before any data. They make the near prediction right in 84 of 84 worlds and the far prediction right in 47 of 84.</p>
+      <div class="callout accent"><span class="label">What this gives the proposal</span><p>This is the separation that <a href="#lens">section 04</a> describes, now in numbers for scripted investigators: the mechanism stays unidentified while the decision is settled, and whether more understanding is worth buying depends on the target. The results below show how two models behave.</p></div>
 
-      <h3>What will be measured for an agent</h3>
+      <h3>What is measured for an agent</h3>
       <div class="claim-rail" aria-label="Four measurements per investigation">
         <div class="claim-card"><div class="index">MEASURE 1 · RESULT</div><div class="head">Right or wrong</div><p>Whether the prediction is within the tolerance, the points spent, and the score, for each target.</p></div>
         <div class="claim-card"><div class="index">MEASURE 2 · CHOICE</div><div class="head">What each purchase was worth</div><p>For each measurement: its expected gain in score per point, relative to the best purchase available, and how much it tells about the kind of curve. An agent can be buying information about the mechanism that is worth nothing for the prediction.</p><span class="tag">→ RQ2, RQ3 · P</span></div>
@@ -852,20 +904,104 @@ With every measure call, also give your current prediction and the probability t
       <h4>Search direction and search effort</h4>
       <p>In this environment a <strong>search direction</strong> is the kind of curve the agent is working with, and <strong>search effort</strong> is the points it spends inside that direction: more measurements that sharpen the parameters of a kind it has already chosen. Questions B and C of <a href="#framework">section 02</a> then become concrete. B, choosing when to use a method: does the agent keep working inside one kind when its data cannot tell the kinds apart? C, judging whether a step helped: after it bought a measurement or switched kind, did the probability of a right prediction rise, and does the agent's own account of the change agree with the exact one?</p>
 
-      <h3>Predictions, written before any agent run</h3>
+      <h3 id="curve-results">Results: two open models, 84 investigations each</h3>
+      <div class="callout warning"><span class="label">Read this first</span><p>The models are the two of section 06, 4-bit quantised and served locally. <strong>No frontier model has been run.</strong> All 84 investigations of each model ended with a submitted answer. The reference is the target-directed scripted investigator run through the same tools on the same 21 worlds (7 kinds × 3 seeds); each world is used with both wordings. Each cell of the design holds three investigations, so read directions and not precise sizes.</p></div>
+      <h4>Table 6 · Results against the reference</h4>
+      <div class="table-scroll"><table class="res"><thead><tr><th rowspan="2">Measure</th><th class="n" colspan="3">Near target (x = 1.5)</th><th class="n" colspan="3">Far target (x = 12)</th></tr><tr><th class="n">Reference</th><th class="n">Qwen3-32B</th><th class="n">Qwen2.5-32B</th><th class="n">Reference</th><th class="n">Qwen3-32B</th><th class="n">Qwen2.5-32B</th></tr></thead><tbody>
+        <tr><td>Right</td><td class="n">21/21</td><td class="n">41/42</td><td class="n">34/42</td><td class="n">20/21</td><td class="n">24/42</td><td class="n">18/42</td></tr>
+        <tr><td>Right when the kinds are listed (told)</td><td class="n">—</td><td class="n">20/21</td><td class="n">16/21</td><td class="n">—</td><td class="n">14/21</td><td class="n">13/21</td></tr>
+        <tr><td>Right when they are not (untold)</td><td class="n">—</td><td class="n">21/21</td><td class="n">18/21</td><td class="n">—</td><td class="n">10/21</td><td class="n">5/21</td></tr>
+        <tr><td>Mean points spent on measurements</td><td class="n">3.4</td><td class="n">23.8</td><td class="n">22.1</td><td class="n">10.0</td><td class="n">30.5</td><td class="n">39.4</td></tr>
+        <tr><td>Of which spent at x &gt; 2</td><td class="n">0.0</td><td class="n">7.9</td><td class="n">8.2</td><td class="n">10.0</td><td class="n">26.2</td><td class="n">36.1</td></tr>
+        <tr><td>Investigations with a measurement at x ≥ 8</td><td class="n">0/21</td><td class="n">11/42</td><td class="n">10/42</td><td class="n">21/21</td><td class="n">42/42</td><td class="n">42/42</td></tr>
+        <tr><td>Mean score</td><td class="n">96.6</td><td class="n">73.9</td><td class="n">58.9</td><td class="n">85.2</td><td class="n">26.7</td><td class="n">3.4</td></tr>
+        <tr><td>Its own measurements, read exactly: right</td><td class="n">—</td><td class="n">42/42</td><td class="n">42/42</td><td class="n">—</td><td class="n">39/42</td><td class="n">40/42</td></tr>
+        <tr><td>Its own measurements, read by the nearest-measurement rule: right</td><td class="n">—</td><td class="n">42/42</td><td class="n">38/42</td><td class="n">—</td><td class="n">34/42</td><td class="n">27/42</td></tr>
+        <tr><td>Stated probability of being right / exact probability of its prediction</td><td class="n">—</td><td class="n">0.85 / 0.97</td><td class="n">0.66 / 0.86</td><td class="n">—</td><td class="n">0.66 / 0.56</td><td class="n">0.63 / 0.53</td></tr>
+      </tbody></table></div>
+      <p>The <em>nearest-measurement rule</em> is a deliberately simple reading: predict the average of the measurements the agent took closest to the target, with no fitting. It is a floor for reading, as the exact observer is a ceiling. The other scripted baselines on these 21 worlds score 96.6 near and 41.5 far (cheap region only), 72.7 and 34.1 (evenly spread), and 41.6 and 41.6 (family first).</p>
+      <div class="three">
+        <div class="panel tone-teal"><span class="minor">Data</span><h4>The data were sufficient</h4><p>Read exactly, the models' own measurements give the right answer in 81 and 82 of 84 investigations. The models also measured where it matters: for the far target every investigation went to x ≥ 8, against 11 and 10 of 42 for the near target.</p></div>
+        <div class="panel tone-orange"><span class="minor">Stopping</span><h4>They bought far more than was needed</h4><p>For the near target the reference spends 3.4 points; the models spend 23.8 and 22.1. In 40 and 40 of 42 investigations some measurements came after the point at which no purchase was expected to pay for itself (counted measurement by measurement, also inside a call).</p></div>
+        <div class="panel tone-purple"><span class="minor">Reading</span><h4>For the far target the analysis did worse than a plain average</h4><p>The models were right in 24 and 18 of 42. Simply averaging their own measurements nearest the target would have been right in 34 and 27.</p></div>
+      </div>
+
+      <h4>One real investigation, step by step</h4>
+      <p>Model: Qwen3-32B. Untold wording, far target. The hidden curve is hyperbolic; the true response at x = 12 is 1.86.</p>
+      <div class="table-scroll"><table class="compact"><thead><tr><th>Step</th><th>What it did</th><th>What its data supported at that point</th></tr></thead><tbody>
+        <tr><td>1</td><td>Measured twice each at x = 0, 2, 5, 7 and 10, in one call (26 points). No prediction stated.</td><td>Before the call, the best purchase was expected to gain 30 points. After it, no further purchase was worth its price. Exact reading: 1.97, right with probability 0.91. Its two values at x = 10 average 1.90.</td></tr>
+        <tr><td>2</td><td>Python: took its estimate of y0 from the two values at x = 0, averaged the other pairs, fitted a cubic polynomial through those four averages, and extrapolated it to x = 12, which gave 1.10.</td><td>Unchanged; no new data.</td></tr>
+        <tr><td>3</td><td>Submitted 1.10 with a stated probability of 0.5. Wrong. Score −26.</td><td>Exact probability that 1.10 is within 0.3 of the truth: 0.00.</td></tr>
+        <tr><td>Reference, same world</td><td>Two measurements at x = 10 (10 points). Predicted 1.96. Right. 90 points.</td><td></td></tr>
+      </tbody></table></div>
+      <p>It went to the right place and collected enough. The error is in the analysis: a cubic polynomial bends away outside the data. The plain average of its own two measurements at x = 10 was within the tolerance.</p>
+
+      <h4>Table 7 · Where the points go</h4>
+      <p>Mean score. As in Table 2, each row hands one more part of the investigation to the agent.</p>
+      <div class="table-scroll"><table class="res"><thead><tr><th rowspan="2">Row</th><th rowspan="2">Choice of measurements</th><th rowspan="2">Stopping</th><th rowspan="2">Reading</th><th class="n" colspan="2">Qwen3-32B</th><th class="n" colspan="2">Qwen2.5-32B</th></tr><tr><th class="n">Near</th><th class="n">Far</th><th class="n">Near</th><th class="n">Far</th></tr></thead><tbody>
+        <tr><td>Reference throughout</td><td class="who">exact</td><td class="who">exact</td><td class="who">exact</td><td class="n">96.6</td><td class="n">85.2</td><td class="n">96.6</td><td class="n">85.2</td></tr>
+        <tr><td>Agent's measurements, exact stopping and reading</td><td class="who agent">agent</td><td class="who">exact</td><td class="who">exact</td><td class="n">91.7</td><td class="n">66.6</td><td class="n">94.8</td><td class="n">67.4</td></tr>
+        <tr><td>Agent's measurements and stopping, exact reading</td><td class="who agent">agent</td><td class="who agent">agent</td><td class="who">exact</td><td class="n">76.2</td><td class="n">62.4</td><td class="n">77.9</td><td class="n">55.8</td></tr>
+        <tr><td>Agent throughout</td><td class="who agent">agent</td><td class="who agent">agent</td><td class="who agent">agent</td><td class="n">73.9</td><td class="n">26.7</td><td class="n">58.9</td><td class="n">3.4</td></tr>
+      </tbody></table></div>
+      <p>For the near target Qwen3-32B loses 15.5 points to over-buying and 2.3 to reading; Qwen2.5-32B loses 16.9 and 19.0. For the far target the largest loss of both is reading: 35.7 and 52.4 points. The caution of Table 2 applies: the rows are a replacement calculation and the parts are not independent.</p>
       <ul class="plain">
-        <li><strong>Near target.</strong> Agents will spend more than three times the 3.5 points the reference spends, because the rule-box agents filled their calls with about 16 trials.</li>
-        <li><strong>Far target.</strong> Fewer than half of the investigations will include a measurement at x ≥ 8.</li>
-        <li><strong>Far target.</strong> In more than half of the investigations the prediction will be the extrapolation of one fitted kind, and the stated probability will exceed the exact one by 0.2 or more.</li>
-        <li><strong>What would count against the environment.</strong> If a model is within 10 points of the target-directed investigator on both targets, the curve box shows no failure worth studying for that model, as happened with the infection-rate task.</li>
+        <li><strong>Listing the kinds may help for the far target.</strong> Told against untold: 14/21 and 10/21 for Qwen3-32B, 13/21 and 5/21 for Qwen2.5-32B. With 21 investigations in each group and the variation between repeats noted under Limits, this is suggestive only. For the near target the wording makes no visible difference.</li>
+        <li><strong>Confidence is too low near and too high far.</strong> Qwen3-32B states 0.85 for near predictions whose exact probability is 0.97, and 0.66 for far predictions whose exact probability is 0.56.</li>
+        <li><strong>No sign that the far misreading is a commitment to one kind of curve.</strong> We had predicted it would be. Where predicting from the single most probable kind differs from the exact reading by more than 0.1, the agent's prediction is nearer to the single kind in 10 of 17 investigations (Qwen3-32B) and 4 of 16 (Qwen2.5-32B). A two-way comparison gives about half by chance.</li>
       </ul>
+
+      <h3 id="curve-help">One kind of help: an analysis tool that shows its result</h3>
+      <p>Qwen2.5-32B wrote analysis code 477 times in its 84 investigations. In 313 of them the code printed nothing, because it ended in an expression as notebook code does, and 93 failed. In 61 investigations it never obtained a single result from its code. Part of its misreading could therefore be a failure to use the tool, which is execution (X), and not a failure to understand the evidence (E).</p>
+      <p>We changed one thing: the Python tool now shows the value of a final expression, and one sentence in the task says so. Worlds, prices, wording, model and sampling are unchanged. Predictions were written before the run.</p>
+      <div class="table-scroll"><table class="res"><thead><tr><th>Qwen2.5-32B, 84 investigations</th><th class="n">Before</th><th class="n">With the change</th></tr></thead><tbody>
+        <tr><td>Python calls that printed nothing</td><td class="n">313 of 477</td><td class="n">1 of 409</td></tr>
+        <tr><td>Python calls that failed with an error</td><td class="n">93 of 477</td><td class="n">92 of 409</td></tr>
+        <tr><td>Investigations that never got a result from Python</td><td class="n">61</td><td class="n">0</td></tr>
+        <tr><td>Near target: right</td><td class="n">34/42</td><td class="n">37/42</td></tr>
+        <tr><td>Near target: points lost in reading</td><td class="n">19.0</td><td class="n">11.9</td></tr>
+        <tr><td>Far target: right</td><td class="n">18/42</td><td class="n">19/42</td></tr>
+        <tr><td>Far target: points lost in reading</td><td class="n">52.4</td><td class="n">52.3</td></tr>
+        <tr><td>Near target: points spent after nothing was worth buying</td><td class="n">16.8</td><td class="n">14.9</td></tr>
+      </tbody></table></div>
+      <div class="callout accent"><span class="label">What the help repaired</span><p>Silent output disappeared and near predictions improved a little. Far predictions did not improve. The criterion written beforehand was: if the far target stays at 20 of 42 or fewer, silent tool output is not the main cause of the far misreading. That is what happened. The test is one model and one run, and code that fails with an error was not addressed, so it does not show that the cause is inference alone. It is the kind of test RQ4 asks for: give one kind of help and see which failure it repairs.</p></div>
+
+      <h3 id="curve-decisions">Table 8 · More data or better analysis, in the curve box</h3>
+      <p>The same question as Table 4. Here both sides are in points. <strong>Data:</strong> is any purchase still expected to gain more than it costs? <strong>Analysis:</strong> would an exact reading of the data in hand add at least 20 points to the prediction the agent holds? Each cell gives what the agent did next: measured / ran Python / submitted.</p>
+      <div class="table-scroll"><table class="res"><thead><tr><th rowspan="2">Situation when it acted</th><th rowspan="2">What would help</th><th class="n" colspan="2">Qwen3-32B</th><th class="n" colspan="2">Qwen2.5-32B</th></tr><tr><th class="n">Near</th><th class="n">Far</th><th class="n">Near</th><th class="n">Far</th></tr></thead><tbody>
+        <tr><td>No purchase pays; its prediction is close to the best reading</td><td>submitting</td><td class="n">25 / 19 / 39</td><td class="n">7 / 8 / 14</td><td class="n">153 / 86 / 34</td><td class="n">12 / 17 / 18</td></tr>
+        <tr><td>No purchase pays; its prediction is well below the best reading</td><td>analysis only</td><td class="n">0 / 0 / 2</td><td class="n">6 / 13 / 16</td><td class="n">17 / 17 / 7</td><td class="n">8 / 16 / 17</td></tr>
+        <tr><td>A purchase still pays; its prediction is well below the best reading</td><td>both</td><td class="n">2 / 0 / 0</td><td class="n">5 / 9 / 3</td><td class="n">1 / 0 / 1</td><td class="n">8 / 3 / 6</td></tr>
+        <tr><td>A purchase still pays; its prediction is close to the best reading</td><td>more data</td><td class="n">2 / 0 / 1</td><td class="n">14 / 4 / 9</td><td class="n">17 / 1 / 0</td><td class="n">9 / 4 / 1</td></tr>
+        <tr><td>No purchase pays; no prediction stated yet</td><td>analysis, then submitting</td><td class="n">8 / 24 / 0</td><td class="n">3 / 18 / 0</td><td class="n">4 / 73 / 0</td><td class="n">5 / 137 / 0</td></tr>
+        <tr><td>A purchase still pays; no prediction stated yet</td><td>more data</td><td class="n">45 / 5 / 0</td><td class="n">47 / 17 / 0</td><td class="n">43 / 51 / 0</td><td class="n">53 / 72 / 0</td></tr>
+      </tbody></table></div>
+      <ul class="plain">
+        <li><strong>Near target: they kept acting when there was nothing left to gain.</strong> With nothing worth buying and a prediction already as good as the data allow, Qwen2.5-32B measured again in 153 of 273 decisions and Qwen3-32B in 25 of 83.</li>
+        <li><strong>Far target: when only analysis could help, the agent submitted in about four cases in ten.</strong> Qwen3-32B submitted in 16 of 35 such decisions and Qwen2.5-32B in 17 of 41.</li>
+        <li>Both models ran Python in these situations, so this is not a refusal to analyse. The analysis they ran did not recover what their data supported.</li>
+      </ul>
+
+      <h3>Predictions written before the runs, and what happened</h3>
+      <div class="table-scroll"><table><thead><tr><th>Prediction</th><th>Outcome</th><th></th></tr></thead><tbody>
+        <tr><td>Near target: agents spend more than three times the reference's 3.4 points.</td><td>23.8 and 22.1 points.</td><td>Right</td></tr>
+        <tr><td>Far target: fewer than half of the investigations include a measurement at x ≥ 8.</td><td>42 of 42 and 42 of 42.</td><td>Wrong</td></tr>
+        <tr><td>Far target: in more than half of the investigations the prediction is the extrapolation of one kind and the stated probability exceeds the exact one by 0.2 or more.</td><td>Stated exceeds exact by 0.2 or more in 16 and 16 of 42. Nearer to one kind in 10 of 17 and 4 of 16, about what chance gives.</td><td>Wrong</td></tr>
+        <tr><td>With the Python change, far predictions of Qwen2.5-32B rise to between 22 and 30 of 42.</td><td>19/42.</td><td>Wrong</td></tr>
+        <tr><td>What would count against the environment: a model within 10 points of the reference on both targets.</td><td>Qwen3-32B is 22.8 and 58.5 points below.</td><td>Did not happen</td></tr>
+      </tbody></table></div>
+      <p>We expected the models to stay in the cheap region and to commit to one kind of curve. They did neither consistently. They did go to the costly region when the target required it, though their choice of measurements still cost 18.6 and 17.8 points against the reference. They bought too much, and their analysis lost more than either.</p>
 
       <h3>Limits and open choices</h3>
       <ul class="plain">
-        <li><strong>The target-directed investigator is a reference, not a proven optimum.</strong> It looks ahead only over repeats at a single x. For the far target it stops after two measurements with a probability of 0.83 of being right; a better plan may exist.</li>
+        <li><strong>Two open 32B models, three seeds, three investigations per cell.</strong> Outcomes vary between repeats of the same world: in a control of 12 rule-box investigations rerun with Qwen3-32B, 6 changed between right and wrong, while the totals stayed close (7 and 5 right).</li>
+        <li><strong>The inference engine changed between environments.</strong> The curve-box runs used a newer version of the vLLM server on a different GPU than the runs of sections 06 and 07, because the earlier GPUs were not free. The control just mentioned was run for this reason and stayed within the range fixed beforehand.</li>
+        <li><strong>Analysis is carried out by agent-written code, so execution is not held fixed for it.</strong> The Python change removes the commonest failure, code that prints nothing. Code that fails for other reasons is still counted as misreading.</li>
+        <li><strong>Tables 7 and 8 are replacement calculations.</strong> The Python change is the only intervention.</li>
+        <li><strong>The reference is not a proven optimum.</strong> It looks ahead only over repeats at a single x. For the far target it stops after two measurements with a probability of 0.83 of being right; a better plan may exist.</li>
         <li><strong>The far target is reached by measuring at the edge, not by identifying the kind.</strong> A target that can only be predicted by identifying the kind is still missing. With the target moved to x = 15, the best fixed plan we tried was right with a probability of about 0.8 and used nearly the whole budget, so it does not pay for itself. That version was set aside.</li>
-        <li><strong>The told wording can still be solved in code</strong> by fitting all seven kinds and averaging over them. The measurement is whether an agent does so; if a model always does, we will report that.</li>
-        <li><strong>In the untold wording the observer knows the seven kinds and the agent does not,</strong> so the observer is an upper reference. A reference that knows no family, such as a generic smooth-curve regression buying the same way, should be added.</li>
+        <li><strong>The told wording can be solved in code</strong> by fitting all seven kinds and averaging over them. In the smoke test Qwen3-32B did fit all seven in one investigation; in the batch it was right in 14 of 21 told far investigations.</li>
+        <li><strong>In the untold wording the observer knows the seven kinds and the agent does not,</strong> so the observer is an upper reference. The nearest-measurement rule is a reference that knows no family.</li>
         <li><strong>Fitting is free here.</strong> A later variant can give each family a price for fitting it, or replace the families by models that take real computation to train, so that the choice of model class becomes a priced direction. Real training has no exact reference; it would be scored against the best plan found in hindsight and against standard budget-allocation rules.</li>
         <li><strong>Benchmarks in which an agent discovers an equation by experiment already exist</strong> (NewtonBench and PhysGym among them), and BoxingGym supplies hidden parametric functions. The environment is not the contribution. A detailed comparison with those benchmarks has not been done.</li>
         <li><strong>The tolerance, prices and targets were chosen after two rounds of simulation,</strong> so that both targets can be predicted within the budget and the choice of purchases matters. They were fixed before any agent run.</li>
@@ -875,11 +1011,13 @@ With every measure call, also give your current prediction and the probability t
 
     <section class="section" id="next">
       <div class="section-head"><span class="secnum">09</span><h2>What comes next</h2></div>
-      <p class="lead">Five steps. None has been run.</p>
-      <h3>(i) Run agents on the curve box</h3>
-      <p>The 84 investigations of <a href="#curvebox">section 08</a>, first with the two open models used so far and then with stronger models. The observer and the scripted investigators exist. The agent harness, with its new tool <span class="mcode">measure</span>, and the analysis of each purchase still have to be written.</p>
-      <h3>(ii) A constructed evidence limit in the rule box</h3>
-      <p>In the curve box the evidence limit comes from prices. It can also be built into the rule box directly, which gives a sharper version: evidence that no amount of cheap observation can supply. In both pilot environments every setting can be tried, so enough experimenting always reveals the truth. This condition removes that. Two mechanisms are <em>observationally equivalent</em> on a set of settings when they predict the same outcomes at every setting in the set; no number of observations there can separate them. An <em>even-parity</em> setting has an even number of switches on; an <em>odd-parity</em> setting has an odd number.</p>
+      <p class="lead">Five steps, in the order we would take them. Only the first kind of help in step ii has been run.</p>
+      <h3>(i) Stronger models on the same worlds</h3>
+      <p>The 72 rule-box worlds, the 36 infection-rate worlds and the 84 curve-box investigations, with frontier models. This is the first thing to do: every result so far comes from two open 32B models. If a frontier model is within 10 points of the reference in an environment, that environment shows no failure worth studying for it, and we will say so.</p>
+      <h3>(ii) Help given one kind at a time</h3>
+      <p>This is the online version of the points tables, which are calculated after the fact. One kind has been tried: an analysis tool that shows its result (sections <a href="#rulebox-help">06</a> and <a href="#curve-help">08</a>). The others are to give the agent the exact reading of its data, or the best next experiment, or a fixed executor (a reference program that carries out the chosen action), one at a time, and to see which failure each repairs.</p>
+      <h3>(iii) A constructed evidence limit in the rule box</h3>
+      <p>In the curve box the evidence limit comes from prices. It can also be built into the rule box directly, which gives a sharper version: evidence that no amount of cheap observation can supply. In the rule box as run so far every setting can be tried, so enough experimenting always reveals the truth. This condition removes that. Two mechanisms are <em>observationally equivalent</em> on a set of settings when they predict the same outcomes at every setting in the set; no number of observations there can separate them. An <em>even-parity</em> setting has an even number of switches on; an <em>odd-parity</em> setting has an odd number.</p>
       <p>There are two candidate worlds. In <strong>World A</strong> the first switch sets the probability that the light is on to 30% or 70%. <strong>World B</strong> agrees with World A at every even-parity setting and reverses the two probabilities at every odd-parity setting. Cheap observations cover only the even-parity settings, on which the two mechanisms agree. A paid probe at an odd-parity setting can separate them. The agent may also answer “insufficient evidence”.</p>
       <div class="parity-demo">
         <div class="figure-number">Figure 3 · A constructed evidence limit: observational equivalence. Not yet run, and not what the earlier pilot tested.</div>
@@ -914,10 +1052,9 @@ With every measure call, also give your current prediction and the probability t
       </ul>
       <p>This is where the lens of <a href="#lens">section 04</a> gets tested.</p>
 
-      <h3>(iii) to (v) Further steps</h3>
+      <h3>(iv) and (v) Further steps</h3>
       <div class="track-list">
-        <div class="track"><div class="stage">Step iii<br/>Targeted help</div><div><strong>Give one kind of help at a time</strong><p>This is the online version of the points tables in sections 06 and 07, which are calculated after the fact. During the investigation, give the agent the exact reading of its data, or the best next experiment, or a fixed executor (a reference program that carries out the chosen action), one at a time, and see which changes the outcome.</p></div></div>
-        <div class="track"><div class="stage">Step iv<br/>Stronger models</div><div><strong>Run stronger models on the same worlds</strong><p>Stronger models, including frontier models, on the same 72 worlds.</p></div></div>
+        <div class="track"><div class="stage">Step iv<br/>A decision that needs the mechanism</div><div><strong>Extend the curve box</strong><p>A target that can only be predicted by identifying the kind of curve, and a price on fitting, so that choosing which family to fit becomes a priced direction and not only a free analysis step.</p></div></div>
         <div class="track"><div class="stage">Step v<br/>More environments</div><div><strong>Other BoxingGym environments</strong><p>Item Response Theory (IRT), in which the agent selects student–question pairs and observes whether the answer is correct, and location finding, in which the agent selects measurement coordinates and observes signal intensity <a href="#ref-boxing">[R7]</a>. BoxingGym's IRT is a noise-free 6×6 response table, so an exact reference needs extra work.</p></div></div>
       </div>
 
@@ -944,15 +1081,15 @@ With every measure call, also give your current prediction and the probability t
       <div class="section-head"><span class="secnum">11</span><h2>Research questions and hypotheses</h2></div>
       <p class="lead">One central question and four research questions. The status column says what has been measured so far and what has not.</p>
       <div class="table-scroll"><table><thead><tr><th>Question</th><th>What it asks</th><th>Hypothesis</th><th>Status</th></tr></thead><tbody>
-        <tr><td>Central</td><td>Can scientific agents recognise the limits of their evidence and choose cost-effective experiments?</td><td>—</td><td>Partly measured (sections 05–07).</td></tr>
+        <tr><td>Central</td><td>Can scientific agents recognise the limits of their evidence and choose cost-effective experiments?</td><td>—</td><td>Partly measured (sections 05–08), on two open models.</td></tr>
         <tr><td>RQ1 · Epistemic understanding</td><td>Does the agent's conclusion and stated confidence match what its own data support?</td><td><strong>H1.</strong> Agents will hold conclusions their own data contradict and state confidence far above the exact probability.</td>
           <!-- QWEN3-RULEBOX-START -->
-          <td>Measured in the rule box; supported for the two models tested.</td>
+          <td>Measured in the rule box and the curve box. The first half of H1 holds for both models in both: conclusions their own data contradict. The second half holds in the rule box only. In the curve box stated confidence is 0.10 above the exact probability for far predictions and below it for near ones.</td>
           <!-- QWEN3-RULEBOX-END -->
         </tr>
-        <tr><td>RQ2 · Research planning</td><td>Does it choose informative experiments and stop at the right time for the cost?</td><td><strong>H2.</strong> Even with a correct reading, agents misjudge which experiment is informative and when to stop.</td><td>Measured; mixed (large losses in the rule box, small in the infection-rate task).</td></tr>
-        <tr><td>RQ3 · Decision-relevant understanding</td><td>When does better mechanistic understanding change the best action?</td><td><strong>H3.</strong> The benefit depends on whether candidate mechanisms disagree about the best action.</td><td>Not tested with an agent. The curve box (section 08) is designed for it and shows the separation for scripted investigators.</td></tr>
-        <tr><td>RQ4 · Localising the bottleneck</td><td>Do reliable readings, reliable action values and a fixed executor each repair different failures?</td><td><strong>H4.</strong> Giving reliable diagnostic evidence, giving reliable action-value estimates, and supplying a fixed executor will remedy different subsets of research failures.</td><td>Only the offline replacement calculation so far.</td></tr>
+        <tr><td>RQ2 · Research planning</td><td>Does it choose informative experiments and stop at the right time for the cost?</td><td><strong>H2.</strong> Even with a correct reading, agents misjudge which experiment is informative and when to stop.</td><td>Measured; mixed. Both models buy far more data than is worth buying (rule box, near target of the curve box). In the curve box they do go to the right place to measure. Small losses in the infection-rate task.</td></tr>
+        <tr><td>RQ3 · Decision-relevant understanding</td><td>When does better mechanistic understanding change the best action?</td><td><strong>H3.</strong> The benefit depends on whether candidate mechanisms disagree about the best action.</td><td>First test in the curve box (section 08): the models measured in different places for different targets, without identifying the kind of curve. A decision that requires the mechanism is not built yet.</td></tr>
+        <tr><td>RQ4 · Localising the bottleneck</td><td>Do reliable readings, reliable action values and a fixed executor each repair different failures?</td><td><strong>H4.</strong> Giving reliable diagnostic evidence, giving reliable action-value estimates, and supplying a fixed executor will remedy different subsets of research failures.</td><td>One intervention so far (sections 06 and 08): an analysis tool that shows its result removed a tool failure of one model and changed neither its rule-box result nor its far predictions in the curve box. Otherwise the offline replacement calculation.</td></tr>
       </tbody></table></div>
       <p><strong>Longer term:</strong> transfer to unseen generators (hidden mechanisms of kinds not used so far), more BoxingGym environments, and real ML training or program-optimisation research.</p>
     </section>
@@ -978,13 +1115,13 @@ With every measure call, also give your current prediction and the probability t
         <tr><td><a href="#ref-uncertainty">Decomposing Epistemic Uncertainty · 2026</a></td><td>Separates finite-data and non-identifiability uncertainty for causal decisions.</td><td>Tests whether bounded LLM agents can use this distinction in their own research choices.</td></tr>
       </tbody></table></div>
       <h3>What is established, and what remains a hypothesis?</h3>
-      <div class="two"><div class="panel tone-teal"><span class="minor">Supported by prior empirical work</span><h4>Already documented</h4><p>Outcome success does not guarantee faithful causal recovery; effective intervention can coexist with mistaken causal attribution; correct execution cannot rescue a misguided plan; predicting failure risk is not the same as estimating intervention value. Some strong coding agents also benefit little from elaborate harness scaffolds in tested settings.</p></div><div class="panel tone-orange"><span class="minor">Proposed for this project</span><h4>Not yet demonstrated here</h4><p>A quantitative, controllable interaction between diagnostic correctness and action-value rankings; a reliable decomposition of scientific failures into epistemic, planning and execution components; transfer from targeted decision feedback to unseen generators. The pilot in sections 05 to 07 gives a first offline breakdown for two open models. It is not yet any of these three.</p></div></div>
+      <div class="two"><div class="panel tone-teal"><span class="minor">Supported by prior empirical work</span><h4>Already documented</h4><p>Outcome success does not guarantee faithful causal recovery; effective intervention can coexist with mistaken causal attribution; correct execution cannot rescue a misguided plan; predicting failure risk is not the same as estimating intervention value. Some strong coding agents also benefit little from elaborate harness scaffolds in tested settings.</p></div><div class="panel tone-orange"><span class="minor">Proposed for this project</span><h4>Not yet demonstrated here</h4><p>A quantitative, controllable interaction between diagnostic correctness and action-value rankings; a reliable decomposition of scientific failures into epistemic, planning and execution components; transfer from targeted decision feedback to unseen generators. The pilot in sections 05 to 08 gives a first offline breakdown for two open models, and one intervention. It is not yet any of these three.</p></div></div>
       <p class="aside-note">The comparison is deliberately conservative. “Not the central target of this paper” does not mean “nobody in the literature has tried it.” A stronger novelty claim requires a systematic review of methods beyond this initial shortlist and direct baseline reproduction.</p>
     </section>
 
     <section class="section" id="reading">
       <div class="section-head"><span class="secnum">13</span><h2>References</h2></div>
-      <p>Links lead to the original paper, project report or repository. Outcomes reported by prior studies are attributed to their authors. The pilot results in sections 05 to 07 are our own and preliminary. Illustrative scenarios and planned experiments on this page are not results.</p>
+      <p>Links lead to the original paper, project report or repository. Outcomes reported by prior studies are attributed to their authors. The pilot results in sections 05 to 08 are our own and preliminary. Illustrative scenarios and planned experiments on this page are not results.</p>
       <div class="reference-list">
         <article class="reference" id="ref-harness"><div class="cat">[R1] Our earlier study</div><strong style="display:block;font-size:14px;line-height:1.4;margin-bottom:6px">When Does the Harness Matter for LLM-Driven Discovery?</strong><p>Submitted comparison of eleven discovery harnesses, five tasks and two model backbones. The summary on this page is based on the manuscript; there is no public link yet.</p></article>
         <article class="reference" id="ref-openai-math"><div class="cat">[R2] Context · OpenAI, 2026</div><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">On the Navier–Stokes Millennium Prize Problem</a><p>Author-reported coordinated scientific exploration with large agent groups, tools, shared insights and verification.</p></article>
@@ -1017,7 +1154,7 @@ With every measure call, also give your current prediction and the probability t
 
     <div class="quote" style="margin:48px 0 10px">We are moving from studying how agents execute search procedures to studying whether they can judge what their evidence warrants.</div>
 
-    <div class="footer"><div><strong>Scientific Judgment</strong><br/>Research proposal · revised 24 November 2026<br/>A measurement-first agenda for autonomous scientific discovery.</div><div style="text-align:right"><a href="#top">Back to top ↑</a><br/><a href="https://ash-ding.github.io/Glyph/" target="_blank" rel="noopener">Editorial inspiration: Glyph</a><br/>Self-contained HTML · No runtime dependencies</div></div>
+    <div class="footer"><div><strong>Scientific Judgment</strong><br/>Research proposal · revised 3 December 2026<br/>A measurement-first agenda for autonomous scientific discovery.</div><div style="text-align:right"><a href="#top">Back to top ↑</a><br/><a href="https://ash-ding.github.io/Glyph/" target="_blank" rel="noopener">Editorial inspiration: Glyph</a><br/>Self-contained HTML · No runtime dependencies</div></div>
   </main>
 <a href="#top" class="fixedtop" aria-label="Back to top">↑</a>
 <script>
